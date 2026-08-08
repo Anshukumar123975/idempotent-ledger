@@ -1,0 +1,20 @@
+{
+  "name": "idempotent-ledger",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "bullmq": "^6.0.9",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "ioredis": "^6.0.0",
+    "morgan": "^1.11.0",
+    "nodemon": "^3.1.14",
+    "pg": "^8.23.0",
+    "zod": "^4.4.3"
+  }
+}
