@@ -7,6 +7,10 @@ const {Pool} = pg;
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
+    port: Number(process.env.DATABASE_PORT),
+    database: process.env.DATABASE_NAME,
+    user: process.env.DATABASE_USER,
+    password: process.env.DATABASE_PASSWORD,
 });
 
 export default pool;
