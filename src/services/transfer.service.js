@@ -51,6 +51,7 @@ export const createTransfer = async(req, res) => {
                             created_at
                         FROM transactions
                         WHERE idempotency_key = $1;
+                        FOR UPDATE;
                         `,
                         [idempotencyKey]
                     );
