@@ -5,8 +5,10 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
-    "test": "jest",
-    "db:migrate": "node db/migrate.js"
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
+    "db:migrate": "node db/migrate.js",
+    "db:test": "node src/db/test-connection.js",
+    "db:test-transaction": "node src/db/test-transaction.js"
   },
   "dependencies": {
     "bullmq": "^6.0.9",
@@ -17,5 +19,8 @@
     "nodemon": "^3.1.14",
     "pg": "^8.23.0",
     "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "jest": "^30.4.2"
   }
 }

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Idempotent Ledger</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Idempotent Ledger</h1>
+            <p>Payment & Double-Entry Ledger Engine</p>
+        </div>
+
+        <span id="serverStatus" class="status offline">
+            Checking server...
+        </span>
+    </header>
+
+    <main class="container">
+
+        <!-- CREATE ACCOUNT -->
+
+        <section class="card">
+            <h2>Create Account</h2>
+
+            <form id="accountForm">
+
+                <div class="form-group">
+                    <label for="accountName">Account Name</label>
+
+                    <input
+                        id="accountName"
+                        type="text"
+                        placeholder="customer:456"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="accountType">Account Type</label>
+
+                    <select id="accountType">
+                        <option value="customer">Customer</option>
+                        <option value="merchant">Merchant</option>
+                        <option value="platform_fees">Platform Fees</option>
+                    </select>
+                </div>
+
+                <button type="submit">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div id="accountResult" class="result hidden"></div>
+        </section>
+
+
+        <!-- TRANSFER -->
+
+        <section class="card">
+
+            <h2>Transfer Money</h2>
+
+            <form id="transferForm">
+
+                <div class="form-group">
+                    <label for="idempotencyKey">
+                        Idempotency Key
+                    </label>
+                    
+                    <input
+                        type="text"
+                        id="idempotencyKey"
+                        placeholder="e.g. transfer-001"
+                        required
+                    />
+                </div>
+                <div class="form-group">
+                    <label for="sourceAccount">
+                        Source Account ID
+                    </label>
+
+                    <input
+                        id="sourceAccount"
+                        type="text"
+                        placeholder="UUID"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="destinationAccount">
+                        Destination Account ID
+                    </label>
+
+                    <input
+                        id="destinationAccount"
+                        type="text"
+                        placeholder="UUID"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="transferAmount">
+                        Amount (₹)
+                    </label>
+
+                    <input
+                        id="transferAmount"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="500"
+                        required
+                    >
+                </div>
+
+                <button type="submit">
+                    Transfer Money
+                </button>
+
+            </form>
+
+            <div id="transferResult" class="result hidden"></div>
+
+        </section>
+
+
+        <!-- BALANCE -->
+
+        <section class="card">
+
+            <h2>Check Balance</h2>
+
+            <form id="balanceForm">
+
+                <div class="form-group">
+
+                    <label for="balanceAccount">
+                        Account ID
+                    </label>
+
+                    <input
+                        id="balanceAccount"
+                        type="text"
+                        placeholder="UUID"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit">
+                    Check Balance
+                </button>
+
+            </form>
+
+            <div id="balanceResult" class="result hidden"></div>
+
+        </section>
+
+
+        <!-- ACTIVITY -->
+
+        <section class="card">
+
+            <h2>System Activity</h2>
+
+            <div id="activity">
+                <p>No activity yet.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="./app.js"></script>
+
+</body>
+</html>
